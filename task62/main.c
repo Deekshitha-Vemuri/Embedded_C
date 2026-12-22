@@ -1,5 +1,6 @@
 /*build command and order :cl /std:c17 /W4 /TC /D_CRT_SECURE_NO_WARNINGS main.c config.c sensor.c sheduler.c threading.c queue.c telemetry.c network.c command.c logger.c recovery.c app.c workers.c /Fe:Task62.exe /link Ws2_32.lib
-in one terminal run first :Receiver.exe 
+build command2: cl /std:c17 /W4 /TC /D_CRT_SECURE_NO_WARNINGS receiver.c /Fe:Receiver.exe /link Ws2_32.lib
+in one terminal run first :Receiver.exe 5000
 in another terminal run:Task62.exe*/
 #include "app.h"
 #include "workers.h"

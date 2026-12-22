@@ -8,6 +8,8 @@
 #include <windows.h>
 
 #include <process.h>
+#include <conio.h>
+#include <ctype.h>
 #include <errno.h>
 #include <limits.h>
 #include <stdint.h>
@@ -17,12 +19,22 @@
 
 #define RECEIVER_DEFAULT_PORT 5000
 #define RECEIVER_LINE_SIZE 512
+#define RECEIVER_COMMAND_SIZE 128
 
 typedef struct
 {
     SOCKET client_socket;
 
+    CRITICAL_SECTION console_lock;
+    int console_lock_initialized;
+
+    char input_line[RECEIVER_COMMAND_SIZE];
+    size_t input_length;
+
+    volatile LONG disconnected;
+
 } ReceiverContext;
+
 
 /* Converts the optional command-line port into a valid TCP port. */
 static int receiver_parse_port(
@@ -55,6 +67,7 @@ static int receiver_parse_port(
 
     return 1;
 }
+
 
 /* Sends a complete command, handling partial send operations. */
 static int receiver_send_all(
@@ -92,6 +105,74 @@ static int receiver_send_all(
     return 1;
 }
 
+
+/*
+ * Displays an incoming message without losing
+ * the command currently being typed.
+ */
+static void receiver_display_message(
+    ReceiverContext *context,
+    const char *message)
+{
+    const char *label;
+
+    if (strncmp(message, "STATUS ", 7) == 0 ||
+        strncmp(message, "ERROR ", 6) == 0)
+    {
+        label = "RESPONSE";
+    }
+    else
+    {
+        label = "TELEMETRY";
+    }
+
+    EnterCriticalSection(&context->console_lock);
+
+    /*
+     * Move to a new line, display the message,
+     * redraw the command prompt and restore typed text.
+     */
+    printf("\r\n[%s] %s\r\n> ", label, message);
+
+    if (context->input_length > 0)
+    {
+        fwrite(
+            context->input_line,
+            1,
+            context->input_length,
+            stdout);
+    }
+
+    fflush(stdout);
+
+    LeaveCriticalSection(&context->console_lock);
+}
+
+
+/* Displays a local message while preserving current input. */
+static void receiver_display_notice(
+    ReceiverContext *context,
+    const char *message)
+{
+    EnterCriticalSection(&context->console_lock);
+
+    printf("\r\n%s\r\n> ", message);
+
+    if (context->input_length > 0)
+    {
+        fwrite(
+            context->input_line,
+            1,
+            context->input_length,
+            stdout);
+    }
+
+    fflush(stdout);
+
+    LeaveCriticalSection(&context->console_lock);
+}
+
+
 /* Receives telemetry and extracts newline-delimited messages. */
 static unsigned __stdcall receiver_receive_worker(void *argument)
 {
@@ -113,7 +194,10 @@ static unsigned __stdcall receiver_receive_worker(void *argument)
 
         if (received == 0)
         {
-            printf("\n[RECEIVER] Hub disconnected.\n");
+            receiver_display_notice(
+                context,
+                "[RECEIVER] Hub disconnected.");
+
             break;
         }
 
@@ -123,9 +207,17 @@ static unsigned __stdcall receiver_receive_worker(void *argument)
 
             if (error != WSAESHUTDOWN)
             {
-                fprintf(stderr,
-                        "\n[RECEIVER] Receive error: %d\n",
-                        error);
+                char error_message[100];
+
+                snprintf(
+                    error_message,
+                    sizeof(error_message),
+                    "[RECEIVER] Receive error: %d",
+                    error);
+
+                receiver_display_notice(
+                    context,
+                    error_message);
             }
 
             break;
@@ -140,7 +232,9 @@ static unsigned __stdcall receiver_receive_worker(void *argument)
             {
                 if (discarding_line)
                 {
-                    printf("[RECEIVER] Discarded oversized message.\n");
+                    receiver_display_notice(
+                        context,
+                        "[RECEIVER] Discarded oversized message.");
                 }
                 else
                 {
@@ -153,12 +247,12 @@ static unsigned __stdcall receiver_receive_worker(void *argument)
 
                     line[line_length] = '\0';
 
-                    /* Display command responses without flooding the console. */
-                    if (strncmp(line, "STATUS ", 7) == 0 ||
-                        strncmp(line, "ERROR ", 6) == 0)
+                    /* Display every complete incoming message. */
+                    if (line_length > 0)
                     {
-                        printf("\n[RESPONSE] %s\n", line);
-                        fflush(stdout);
+                        receiver_display_message(
+                            context,
+                            line);
                     }
                 }
 
@@ -181,8 +275,140 @@ static unsigned __stdcall receiver_receive_worker(void *argument)
         }
     }
 
+    InterlockedExchange(&context->disconnected, 1);
+
     return 0;
 }
+
+
+/*
+ * Handles one keyboard character.
+ * Returns 1 when the user requests application exit.
+ */
+static int receiver_handle_key(
+    ReceiverContext *context,
+    int key,
+    SOCKET client_socket)
+{
+    char command[RECEIVER_COMMAND_SIZE];
+    size_t command_length = 0;
+
+    /* Ignore special keys that return two codes. */
+    if (key == 0 || key == 0xE0)
+    {
+        return 0;
+    }
+
+    /* Handle Enter. */
+    if (key == '\r' || key == '\n')
+    {
+        EnterCriticalSection(&context->console_lock);
+
+        printf("\r\n");
+
+        command_length = context->input_length;
+
+        memcpy(
+            command,
+            context->input_line,
+            command_length);
+
+        command[command_length] = '\0';
+
+        context->input_length = 0;
+        context->input_line[0] = '\0';
+
+        LeaveCriticalSection(&context->console_lock);
+
+        /* STATUS command. */
+        if (strcmp(command, "STATUS") == 0)
+        {
+            if (!receiver_send_all(
+                    client_socket,
+                    "STATUS\n",
+                    sizeof("STATUS\n") - 1))
+            {
+                receiver_display_notice(
+                    context,
+                    "Unable to send STATUS command.");
+
+                return 1;
+            }
+
+            receiver_display_notice(
+                context,
+                "STATUS command sent.");
+        }
+        /* EXIT command. */
+        else if (strcmp(command, "EXIT") == 0)
+        {
+            return 1;
+        }
+        else if (command_length > 0)
+        {
+            receiver_display_notice(
+                context,
+                "Unknown command. Enter STATUS or EXIT.");
+        }
+        else
+        {
+            EnterCriticalSection(&context->console_lock);
+            printf("> ");
+            fflush(stdout);
+            LeaveCriticalSection(&context->console_lock);
+        }
+
+        return 0;
+    }
+
+    /* Handle Backspace. */
+    if (key == '\b')
+    {
+        EnterCriticalSection(&context->console_lock);
+
+        if (context->input_length > 0)
+        {
+            context->input_length--;
+
+            context->input_line[context->input_length] = '\0';
+
+            printf("\b \b");
+            fflush(stdout);
+        }
+
+        LeaveCriticalSection(&context->console_lock);
+
+        return 0;
+    }
+
+    /* Accept printable characters only. */
+    if (isprint((unsigned char)key))
+    {
+        EnterCriticalSection(&context->console_lock);
+
+        if (context->input_length <
+            sizeof(context->input_line) - 1)
+        {
+            context->input_line[context->input_length++] =
+                (char)key;
+
+            context->input_line[context->input_length] = '\0';
+
+            putchar(key);
+            fflush(stdout);
+        }
+        else
+        {
+            putchar('\a');
+            fflush(stdout);
+        }
+
+        LeaveCriticalSection(&context->console_lock);
+    }
+
+    return 0;
+}
+
 
 /* Starts the TCP receiver and accepts STATUS commands from the console. */
 int main(int argc, char *argv[])
@@ -203,8 +429,12 @@ int main(int argc, char *argv[])
 
     int wsa_started = 0;
     int exit_code = EXIT_FAILURE;
+    int exit_requested = 0;
 
-    char command[128];
+    /* Initialize the receiver context. */
+    memset(&context, 0, sizeof(context));
+
+    context.client_socket = INVALID_SOCKET;
 
     /* Validate the optional port argument. */
     if (argc > 2 ||
@@ -234,7 +464,8 @@ int main(int argc, char *argv[])
 
     if (server_socket == INVALID_SOCKET)
     {
-        fprintf(stderr, "Server socket creation failed: %d\n",
+        fprintf(stderr,
+                "Server socket creation failed: %d\n",
                 WSAGetLastError());
 
         goto cleanup;
@@ -284,6 +515,10 @@ int main(int argc, char *argv[])
 
     context.client_socket = client_socket;
 
+    /* Initialize synchronization for shared console output. */
+    InitializeCriticalSection(&context.console_lock);
+    context.console_lock_initialized = 1;
+
     /* Start the worker that receives and displays telemetry. */
     raw_thread = _beginthreadex(
         NULL,
@@ -302,40 +537,35 @@ int main(int argc, char *argv[])
     receive_thread = (HANDLE)raw_thread;
 
     printf("\nCommands: STATUS, EXIT\n");
+    printf("> ");
+    fflush(stdout);
 
-    /* The main thread accepts commands from the console. */
-    for (;;)
+    /*
+     * Main thread reads keyboard input without blocking.
+     * Receiver thread independently handles incoming TCP data.
+     */
+    while (!exit_requested)
     {
-        printf("\n> ");
-        fflush(stdout);
-
-        if (fgets(command, sizeof(command), stdin) == NULL)
+        if (InterlockedCompareExchange(
+                &context.disconnected,
+                0,
+                0))
         {
             break;
         }
 
-        command[strcspn(command, "\r\n")] = '\0';
-
-        if (strcmp(command, "STATUS") == 0)
+        if (_kbhit())
         {
-            if (!receiver_send_all(
-                    client_socket,
-                    "STATUS\n",
-                    sizeof("STATUS\n") - 1))
-            {
-                printf("Unable to send STATUS command.\n");
-                break;
-            }
+            int key = _getch();
 
-            printf("STATUS command sent.\n");
-        }
-        else if (strcmp(command, "EXIT") == 0)
-        {
-            break;
+            exit_requested = receiver_handle_key(
+                &context,
+                key,
+                client_socket);
         }
         else
         {
-            printf("Unknown command. Enter STATUS or EXIT.\n");
+            Sleep(20);
         }
     }
 
@@ -367,6 +597,12 @@ cleanup:
             fprintf(stderr, "Unable to join receiver thread.\n");
             exit_code = EXIT_FAILURE;
         }
+    }
+
+    if (context.console_lock_initialized)
+    {
+        DeleteCriticalSection(&context.console_lock);
+        context.console_lock_initialized = 0;
     }
 
     if (client_socket != INVALID_SOCKET)

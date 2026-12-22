@@ -56,22 +56,6 @@ unsigned __stdcall sampling_worker(void *argument)
             SetEvent(app->stop_signal.handle);
             return 1;
         }
-        // Display every generated sensor reading.
-// Alarm readings get a separate label so they stand out.
-
-const char *display_label =
-    sample.alarm_active ? "ALARM" : "METRIC";
-
-const char *status =
-    sample.alarm_active ? "ALARM" : "NORMAL";
-
-printf("[%s] seq=%llu temp=%.1f C battery=%.1f%% status=%s\n",
-       display_label,
-       (unsigned long long)sample.sequence_number,
-       sample.temperature_c,
-       sample.battery_percent,
-       status);
-
         /* Update the shared latest sensor status. */
         if (!hub_status_update(&app->runtime_status, &sample))
         {
