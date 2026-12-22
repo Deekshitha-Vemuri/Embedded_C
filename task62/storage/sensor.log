@@ -1,0 +1,519 @@
+[timestamp_ms=1797942864367] [INFO] Virtual Sensor Hub starting.
+[timestamp_ms=1797942864368] [INFO] Sampling worker started.
+[timestamp_ms=1797942864371] [INFO] Connected to telemetry receiver at 127.0.0.1:5000
+[timestamp_ms=1797942864373] [INFO] Network workers started.
+[timestamp_ms=1797942864373] [INFO] Virtual Sensor Hub running.
+[timestamp_ms=1797942865375] [INFO] seq=1 sample_timestamp_ms=1797942865375 temp=27.5 battery=100.0 status=NORMAL
+[timestamp_ms=1797942865376] [INFO] Telemetry transmitted. Sequence=1
+[timestamp_ms=1797942866369] [INFO] seq=2 sample_timestamp_ms=1797942866369 temp=28.2 battery=99.8 status=NORMAL
+[timestamp_ms=1797942866369] [INFO] Telemetry transmitted. Sequence=2
+[timestamp_ms=1797942867354] [INFO] seq=3 sample_timestamp_ms=1797942867354 temp=29.4 battery=99.6 status=NORMAL
+[timestamp_ms=1797942867356] [INFO] Telemetry transmitted. Sequence=3
+[timestamp_ms=1797942868354] [ALARM] seq=4 sample_timestamp_ms=1797942868354 temp=31.2 battery=99.4 status=ALARM
+[timestamp_ms=1797942868354] [INFO] Telemetry transmitted. Sequence=4
+[timestamp_ms=1797942869369] [ALARM] seq=5 sample_timestamp_ms=1797942869369 temp=32.5 battery=99.2 status=ALARM
+[timestamp_ms=1797942869369] [INFO] Telemetry transmitted. Sequence=5
+[timestamp_ms=1797942870368] [INFO] seq=6 sample_timestamp_ms=1797942870368 temp=28.9 battery=99.0 status=NORMAL
+[timestamp_ms=1797942870368] [INFO] Telemetry transmitted. Sequence=6
+[timestamp_ms=1797942871370] [INFO] seq=7 sample_timestamp_ms=1797942871370 temp=27.5 battery=98.8 status=NORMAL
+[timestamp_ms=1797942871370] [INFO] Telemetry transmitted. Sequence=7
+[timestamp_ms=1797942872355] [INFO] seq=8 sample_timestamp_ms=1797942872355 temp=28.2 battery=98.6 status=NORMAL
+[timestamp_ms=1797942872355] [INFO] Telemetry transmitted. Sequence=8
+[timestamp_ms=1797942873365] [INFO] seq=9 sample_timestamp_ms=1797942873365 temp=29.4 battery=98.4 status=NORMAL
+[timestamp_ms=1797942873365] [INFO] Telemetry transmitted. Sequence=9
+[timestamp_ms=1797942874366] [ALARM] seq=10 sample_timestamp_ms=1797942874366 temp=31.2 battery=98.2 status=ALARM
+[timestamp_ms=1797942874367] [INFO] Telemetry transmitted. Sequence=10
+[timestamp_ms=1797942875357] [ALARM] seq=11 sample_timestamp_ms=1797942875357 temp=32.5 battery=98.0 status=ALARM
+[timestamp_ms=1797942875358] [INFO] Telemetry transmitted. Sequence=11
+[timestamp_ms=1797942876369] [INFO] seq=12 sample_timestamp_ms=1797942876369 temp=28.9 battery=97.8 status=NORMAL
+[timestamp_ms=1797942876369] [INFO] Telemetry transmitted. Sequence=12
+[timestamp_ms=1797942877354] [INFO] seq=13 sample_timestamp_ms=1797942877354 temp=27.5 battery=97.6 status=NORMAL
+[timestamp_ms=1797942877355] [INFO] Telemetry transmitted. Sequence=13
+[timestamp_ms=1797942878369] [INFO] seq=14 sample_timestamp_ms=1797942878369 temp=28.2 battery=97.4 status=NORMAL
+[timestamp_ms=1797942878370] [INFO] Telemetry transmitted. Sequence=14
+[timestamp_ms=1797942879357] [INFO] seq=15 sample_timestamp_ms=1797942879357 temp=29.4 battery=97.2 status=NORMAL
+[timestamp_ms=1797942879357] [INFO] Telemetry transmitted. Sequence=15
+[timestamp_ms=1797942880357] [ALARM] seq=16 sample_timestamp_ms=1797942880357 temp=31.2 battery=97.0 status=ALARM
+[timestamp_ms=1797942880357] [INFO] Telemetry transmitted. Sequence=16
+[timestamp_ms=1797942881355] [ALARM] seq=17 sample_timestamp_ms=1797942881355 temp=32.5 battery=96.8 status=ALARM
+[timestamp_ms=1797942881355] [INFO] Telemetry transmitted. Sequence=17
+[timestamp_ms=1797942882369] [INFO] seq=18 sample_timestamp_ms=1797942882369 temp=28.9 battery=96.6 status=NORMAL
+[timestamp_ms=1797942882370] [INFO] Telemetry transmitted. Sequence=18
+[timestamp_ms=1797942883356] [INFO] seq=19 sample_timestamp_ms=1797942883356 temp=27.5 battery=96.4 status=NORMAL
+[timestamp_ms=1797942883356] [INFO] Telemetry transmitted. Sequence=19
+[timestamp_ms=1797942884364] [INFO] seq=20 sample_timestamp_ms=1797942884364 temp=28.2 battery=96.2 status=NORMAL
+[timestamp_ms=1797942884364] [INFO] Telemetry transmitted. Sequence=20
+[timestamp_ms=1797942885370] [INFO] seq=21 sample_timestamp_ms=1797942885370 temp=29.4 battery=96.0 status=NORMAL
+[timestamp_ms=1797942885370] [INFO] Telemetry transmitted. Sequence=21
+[timestamp_ms=1797942886368] [ALARM] seq=22 sample_timestamp_ms=1797942886368 temp=31.2 battery=95.8 status=ALARM
+[timestamp_ms=1797942886368] [INFO] Telemetry transmitted. Sequence=22
+[timestamp_ms=1797942887370] [ALARM] seq=23 sample_timestamp_ms=1797942887370 temp=32.5 battery=95.6 status=ALARM
+[timestamp_ms=1797942887370] [INFO] Telemetry transmitted. Sequence=23
+[timestamp_ms=1797942888369] [INFO] seq=24 sample_timestamp_ms=1797942888369 temp=28.9 battery=95.4 status=NORMAL
+[timestamp_ms=1797942888369] [INFO] Telemetry transmitted. Sequence=24
+[timestamp_ms=1797942889356] [INFO] seq=25 sample_timestamp_ms=1797942889356 temp=27.5 battery=95.2 status=NORMAL
+[timestamp_ms=1797942889356] [INFO] Telemetry transmitted. Sequence=25
+[timestamp_ms=1797942890370] [INFO] seq=26 sample_timestamp_ms=1797942890370 temp=28.2 battery=95.0 status=NORMAL
+[timestamp_ms=1797942890370] [INFO] Telemetry transmitted. Sequence=26
+[timestamp_ms=1797942891369] [INFO] seq=27 sample_timestamp_ms=1797942891369 temp=29.4 battery=94.8 status=NORMAL
+[timestamp_ms=1797942891370] [INFO] Telemetry transmitted. Sequence=27
+[timestamp_ms=1797942892364] [ALARM] seq=28 sample_timestamp_ms=1797942892364 temp=31.2 battery=94.6 status=ALARM
+[timestamp_ms=1797942892364] [INFO] Telemetry transmitted. Sequence=28
+[timestamp_ms=1797942893363] [ALARM] seq=29 sample_timestamp_ms=1797942893363 temp=32.5 battery=94.4 status=ALARM
+[timestamp_ms=1797942893363] [INFO] Telemetry transmitted. Sequence=29
+[timestamp_ms=1797942894366] [INFO] seq=30 sample_timestamp_ms=1797942894366 temp=28.9 battery=94.2 status=NORMAL
+[timestamp_ms=1797942894366] [INFO] Telemetry transmitted. Sequence=30
+[timestamp_ms=1797942895354] [INFO] seq=31 sample_timestamp_ms=1797942895354 temp=27.5 battery=94.0 status=NORMAL
+[timestamp_ms=1797942895355] [INFO] Telemetry transmitted. Sequence=31
+[timestamp_ms=1797942896354] [INFO] seq=32 sample_timestamp_ms=1797942896354 temp=28.2 battery=93.8 status=NORMAL
+[timestamp_ms=1797942896354] [INFO] Telemetry transmitted. Sequence=32
+[timestamp_ms=1797942897355] [INFO] seq=33 sample_timestamp_ms=1797942897355 temp=29.4 battery=93.6 status=NORMAL
+[timestamp_ms=1797942897355] [INFO] Telemetry transmitted. Sequence=33
+[timestamp_ms=1797942898354] [ALARM] seq=34 sample_timestamp_ms=1797942898354 temp=31.2 battery=93.4 status=ALARM
+[timestamp_ms=1797942898355] [INFO] Telemetry transmitted. Sequence=34
+[timestamp_ms=1797942899364] [ALARM] seq=35 sample_timestamp_ms=1797942899364 temp=32.5 battery=93.2 status=ALARM
+[timestamp_ms=1797942899364] [INFO] Telemetry transmitted. Sequence=35
+[timestamp_ms=1797942900355] [INFO] seq=36 sample_timestamp_ms=1797942900355 temp=28.9 battery=93.0 status=NORMAL
+[timestamp_ms=1797942900355] [INFO] Telemetry transmitted. Sequence=36
+[timestamp_ms=1797942901368] [INFO] seq=37 sample_timestamp_ms=1797942901368 temp=27.5 battery=92.8 status=NORMAL
+[timestamp_ms=1797942901368] [INFO] Telemetry transmitted. Sequence=37
+[timestamp_ms=1797942902355] [INFO] seq=38 sample_timestamp_ms=1797942902355 temp=28.2 battery=92.6 status=NORMAL
+[timestamp_ms=1797942902355] [INFO] Telemetry transmitted. Sequence=38
+[timestamp_ms=1797942903369] [INFO] seq=39 sample_timestamp_ms=1797942903369 temp=29.4 battery=92.4 status=NORMAL
+[timestamp_ms=1797942903370] [INFO] Telemetry transmitted. Sequence=39
+[timestamp_ms=1797942904373] [ALARM] seq=40 sample_timestamp_ms=1797942904373 temp=31.2 battery=92.2 status=ALARM
+[timestamp_ms=1797942904373] [INFO] Telemetry transmitted. Sequence=40
+[timestamp_ms=1797942905357] [ALARM] seq=41 sample_timestamp_ms=1797942905357 temp=32.5 battery=92.0 status=ALARM
+[timestamp_ms=1797942905357] [INFO] Telemetry transmitted. Sequence=41
+[timestamp_ms=1797942906357] [INFO] seq=42 sample_timestamp_ms=1797942906357 temp=28.9 battery=91.8 status=NORMAL
+[timestamp_ms=1797942906357] [INFO] Telemetry transmitted. Sequence=42
+[timestamp_ms=1797942907354] [INFO] seq=43 sample_timestamp_ms=1797942907354 temp=27.5 battery=91.6 status=NORMAL
+[timestamp_ms=1797942907355] [INFO] Telemetry transmitted. Sequence=43
+[timestamp_ms=1797942908355] [INFO] seq=44 sample_timestamp_ms=1797942908355 temp=28.2 battery=91.4 status=NORMAL
+[timestamp_ms=1797942908355] [INFO] Telemetry transmitted. Sequence=44
+[timestamp_ms=1797942909354] [INFO] seq=45 sample_timestamp_ms=1797942909354 temp=29.4 battery=91.2 status=NORMAL
+[timestamp_ms=1797942909355] [INFO] Telemetry transmitted. Sequence=45
+[timestamp_ms=1797942910355] [ALARM] seq=46 sample_timestamp_ms=1797942910355 temp=31.2 battery=91.0 status=ALARM
+[timestamp_ms=1797942910355] [INFO] Telemetry transmitted. Sequence=46
+[timestamp_ms=1797942911356] [ALARM] seq=47 sample_timestamp_ms=1797942911356 temp=32.5 battery=90.8 status=ALARM
+[timestamp_ms=1797942911356] [INFO] Telemetry transmitted. Sequence=47
+[timestamp_ms=1797942912355] [INFO] seq=48 sample_timestamp_ms=1797942912355 temp=28.9 battery=90.6 status=NORMAL
+[timestamp_ms=1797942912355] [INFO] Telemetry transmitted. Sequence=48
+[timestamp_ms=1797942913355] [INFO] seq=49 sample_timestamp_ms=1797942913355 temp=27.5 battery=90.4 status=NORMAL
+[timestamp_ms=1797942913355] [INFO] Telemetry transmitted. Sequence=49
+[timestamp_ms=1797942914355] [INFO] seq=50 sample_timestamp_ms=1797942914355 temp=28.2 battery=90.2 status=NORMAL
+[timestamp_ms=1797942914355] [INFO] Telemetry transmitted. Sequence=50
+[timestamp_ms=1797942915355] [INFO] seq=51 sample_timestamp_ms=1797942915355 temp=29.4 battery=90.0 status=NORMAL
+[timestamp_ms=1797942915355] [INFO] Telemetry transmitted. Sequence=51
+[timestamp_ms=1797942916355] [ALARM] seq=52 sample_timestamp_ms=1797942916355 temp=31.2 battery=89.8 status=ALARM
+[timestamp_ms=1797942916355] [INFO] Telemetry transmitted. Sequence=52
+[timestamp_ms=1797942917355] [ALARM] seq=53 sample_timestamp_ms=1797942917355 temp=32.5 battery=89.6 status=ALARM
+[timestamp_ms=1797942917355] [INFO] Telemetry transmitted. Sequence=53
+[timestamp_ms=1797942918354] [INFO] seq=54 sample_timestamp_ms=1797942918354 temp=28.9 battery=89.4 status=NORMAL
+[timestamp_ms=1797942918355] [INFO] Telemetry transmitted. Sequence=54
+[timestamp_ms=1797942919368] [INFO] seq=55 sample_timestamp_ms=1797942919368 temp=27.5 battery=89.2 status=NORMAL
+[timestamp_ms=1797942919368] [INFO] Telemetry transmitted. Sequence=55
+[timestamp_ms=1797942920355] [INFO] seq=56 sample_timestamp_ms=1797942920355 temp=28.2 battery=89.0 status=NORMAL
+[timestamp_ms=1797942920356] [INFO] Telemetry transmitted. Sequence=56
+[timestamp_ms=1797942921370] [INFO] seq=57 sample_timestamp_ms=1797942921370 temp=29.4 battery=88.8 status=NORMAL
+[timestamp_ms=1797942921371] [INFO] Telemetry transmitted. Sequence=57
+[timestamp_ms=1797942922355] [ALARM] seq=58 sample_timestamp_ms=1797942922355 temp=31.2 battery=88.6 status=ALARM
+[timestamp_ms=1797942922355] [INFO] Telemetry transmitted. Sequence=58
+[timestamp_ms=1797942923354] [ALARM] seq=59 sample_timestamp_ms=1797942923354 temp=32.5 battery=88.4 status=ALARM
+[timestamp_ms=1797942923355] [INFO] Telemetry transmitted. Sequence=59
+[timestamp_ms=1797942924356] [INFO] seq=60 sample_timestamp_ms=1797942924356 temp=28.9 battery=88.2 status=NORMAL
+[timestamp_ms=1797942924356] [INFO] Telemetry transmitted. Sequence=60
+[timestamp_ms=1797942925369] [INFO] seq=61 sample_timestamp_ms=1797942925369 temp=27.5 battery=88.0 status=NORMAL
+[timestamp_ms=1797942925369] [INFO] Telemetry transmitted. Sequence=61
+[timestamp_ms=1797942925758] [INFO] STATUS command processed.
+[timestamp_ms=1797942926367] [INFO] seq=62 sample_timestamp_ms=1797942926367 temp=28.2 battery=87.8 status=NORMAL
+[timestamp_ms=1797942926368] [INFO] Telemetry transmitted. Sequence=62
+[timestamp_ms=1797942927354] [INFO] seq=63 sample_timestamp_ms=1797942927354 temp=29.4 battery=87.6 status=NORMAL
+[timestamp_ms=1797942927355] [INFO] Telemetry transmitted. Sequence=63
+[timestamp_ms=1797942928355] [ALARM] seq=64 sample_timestamp_ms=1797942928355 temp=31.2 battery=87.4 status=ALARM
+[timestamp_ms=1797942928356] [INFO] Telemetry transmitted. Sequence=64
+[timestamp_ms=1797942929355] [ALARM] seq=65 sample_timestamp_ms=1797942929355 temp=32.5 battery=87.2 status=ALARM
+[timestamp_ms=1797942929355] [INFO] Telemetry transmitted. Sequence=65
+[timestamp_ms=1797942930355] [INFO] seq=66 sample_timestamp_ms=1797942930355 temp=28.9 battery=87.0 status=NORMAL
+[timestamp_ms=1797942930355] [INFO] Telemetry transmitted. Sequence=66
+[timestamp_ms=1797942931356] [INFO] seq=67 sample_timestamp_ms=1797942931356 temp=27.5 battery=86.8 status=NORMAL
+[timestamp_ms=1797942931356] [INFO] Telemetry transmitted. Sequence=67
+[timestamp_ms=1797942932370] [INFO] seq=68 sample_timestamp_ms=1797942932370 temp=28.2 battery=86.6 status=NORMAL
+[timestamp_ms=1797942932370] [INFO] Telemetry transmitted. Sequence=68
+[timestamp_ms=1797942933355] [INFO] seq=69 sample_timestamp_ms=1797942933355 temp=29.4 battery=86.4 status=NORMAL
+[timestamp_ms=1797942933355] [INFO] Telemetry transmitted. Sequence=69
+[timestamp_ms=1797942934355] [ALARM] seq=70 sample_timestamp_ms=1797942934355 temp=31.2 battery=86.2 status=ALARM
+[timestamp_ms=1797942934355] [INFO] Telemetry transmitted. Sequence=70
+[timestamp_ms=1797942935355] [ALARM] seq=71 sample_timestamp_ms=1797942935355 temp=32.5 battery=86.0 status=ALARM
+[timestamp_ms=1797942935355] [INFO] Telemetry transmitted. Sequence=71
+[timestamp_ms=1797942936355] [INFO] seq=72 sample_timestamp_ms=1797942936355 temp=28.9 battery=85.8 status=NORMAL
+[timestamp_ms=1797942936355] [INFO] Telemetry transmitted. Sequence=72
+[timestamp_ms=1797942937355] [INFO] seq=73 sample_timestamp_ms=1797942937355 temp=27.5 battery=85.6 status=NORMAL
+[timestamp_ms=1797942937355] [INFO] Telemetry transmitted. Sequence=73
+[timestamp_ms=1797942938362] [INFO] seq=74 sample_timestamp_ms=1797942938362 temp=28.2 battery=85.4 status=NORMAL
+[timestamp_ms=1797942938362] [INFO] Telemetry transmitted. Sequence=74
+[timestamp_ms=1797942939370] [INFO] seq=75 sample_timestamp_ms=1797942939370 temp=29.4 battery=85.2 status=NORMAL
+[timestamp_ms=1797942939371] [INFO] Telemetry transmitted. Sequence=75
+[timestamp_ms=1797942940366] [ALARM] seq=76 sample_timestamp_ms=1797942940366 temp=31.2 battery=85.0 status=ALARM
+[timestamp_ms=1797942940366] [INFO] Telemetry transmitted. Sequence=76
+[timestamp_ms=1797942941366] [ALARM] seq=77 sample_timestamp_ms=1797942941366 temp=32.5 battery=84.8 status=ALARM
+[timestamp_ms=1797942941367] [INFO] Telemetry transmitted. Sequence=77
+[timestamp_ms=1797942942369] [INFO] seq=78 sample_timestamp_ms=1797942942369 temp=28.9 battery=84.6 status=NORMAL
+[timestamp_ms=1797942942369] [INFO] Telemetry transmitted. Sequence=78
+[timestamp_ms=1797942943355] [INFO] seq=79 sample_timestamp_ms=1797942943355 temp=27.5 battery=84.4 status=NORMAL
+[timestamp_ms=1797942943355] [INFO] Telemetry transmitted. Sequence=79
+[timestamp_ms=1797942944356] [INFO] seq=80 sample_timestamp_ms=1797942944356 temp=28.2 battery=84.2 status=NORMAL
+[timestamp_ms=1797942944356] [INFO] Telemetry transmitted. Sequence=80
+[timestamp_ms=1797942945366] [INFO] seq=81 sample_timestamp_ms=1797942945366 temp=29.4 battery=84.0 status=NORMAL
+[timestamp_ms=1797942945366] [INFO] Telemetry transmitted. Sequence=81
+[timestamp_ms=1797942945600] [INFO] STATUS command processed.
+[timestamp_ms=1797942946359] [ALARM] seq=82 sample_timestamp_ms=1797942946359 temp=31.2 battery=83.8 status=ALARM
+[timestamp_ms=1797942946359] [INFO] Telemetry transmitted. Sequence=82
+[timestamp_ms=1797942947355] [ALARM] seq=83 sample_timestamp_ms=1797942947355 temp=32.5 battery=83.6 status=ALARM
+[timestamp_ms=1797942947355] [INFO] Telemetry transmitted. Sequence=83
+[timestamp_ms=1797942948355] [INFO] seq=84 sample_timestamp_ms=1797942948355 temp=28.9 battery=83.4 status=NORMAL
+[timestamp_ms=1797942948356] [INFO] Telemetry transmitted. Sequence=84
+[timestamp_ms=1797942949357] [INFO] seq=85 sample_timestamp_ms=1797942949357 temp=27.5 battery=83.2 status=NORMAL
+[timestamp_ms=1797942949357] [INFO] Telemetry transmitted. Sequence=85
+[timestamp_ms=1797942950358] [INFO] seq=86 sample_timestamp_ms=1797942950358 temp=28.2 battery=83.0 status=NORMAL
+[timestamp_ms=1797942950359] [INFO] Telemetry transmitted. Sequence=86
+[timestamp_ms=1797942951355] [INFO] seq=87 sample_timestamp_ms=1797942951355 temp=29.4 battery=82.8 status=NORMAL
+[timestamp_ms=1797942951355] [INFO] Telemetry transmitted. Sequence=87
+[timestamp_ms=1797942952355] [ALARM] seq=88 sample_timestamp_ms=1797942952355 temp=31.2 battery=82.6 status=ALARM
+[timestamp_ms=1797942952355] [INFO] Telemetry transmitted. Sequence=88
+[timestamp_ms=1797942953355] [ALARM] seq=89 sample_timestamp_ms=1797942953355 temp=32.5 battery=82.4 status=ALARM
+[timestamp_ms=1797942953355] [INFO] Telemetry transmitted. Sequence=89
+[timestamp_ms=1797942954355] [INFO] seq=90 sample_timestamp_ms=1797942954355 temp=28.9 battery=82.2 status=NORMAL
+[timestamp_ms=1797942954355] [INFO] Telemetry transmitted. Sequence=90
+[timestamp_ms=1797942955355] [INFO] seq=91 sample_timestamp_ms=1797942955355 temp=27.5 battery=82.0 status=NORMAL
+[timestamp_ms=1797942955355] [INFO] Telemetry transmitted. Sequence=91
+[timestamp_ms=1797942956357] [INFO] seq=92 sample_timestamp_ms=1797942956357 temp=28.2 battery=81.8 status=NORMAL
+[timestamp_ms=1797942956358] [INFO] Telemetry transmitted. Sequence=92
+[timestamp_ms=1797942957355] [INFO] seq=93 sample_timestamp_ms=1797942957355 temp=29.4 battery=81.6 status=NORMAL
+[timestamp_ms=1797942957355] [INFO] Telemetry transmitted. Sequence=93
+[timestamp_ms=1797942958356] [ALARM] seq=94 sample_timestamp_ms=1797942958356 temp=31.2 battery=81.4 status=ALARM
+[timestamp_ms=1797942958356] [INFO] Telemetry transmitted. Sequence=94
+[timestamp_ms=1797942959359] [ALARM] seq=95 sample_timestamp_ms=1797942959359 temp=32.5 battery=81.2 status=ALARM
+[timestamp_ms=1797942959359] [INFO] Telemetry transmitted. Sequence=95
+[timestamp_ms=1797942960356] [INFO] seq=96 sample_timestamp_ms=1797942960356 temp=28.9 battery=81.0 status=NORMAL
+[timestamp_ms=1797942960356] [INFO] Telemetry transmitted. Sequence=96
+[timestamp_ms=1797942961357] [INFO] seq=97 sample_timestamp_ms=1797942961357 temp=27.5 battery=80.8 status=NORMAL
+[timestamp_ms=1797942961358] [INFO] Telemetry transmitted. Sequence=97
+[timestamp_ms=1797942962355] [INFO] seq=98 sample_timestamp_ms=1797942962355 temp=28.2 battery=80.6 status=NORMAL
+[timestamp_ms=1797942962356] [INFO] Telemetry transmitted. Sequence=98
+[timestamp_ms=1797942963356] [INFO] seq=99 sample_timestamp_ms=1797942963356 temp=29.4 battery=80.4 status=NORMAL
+[timestamp_ms=1797942963356] [INFO] Telemetry transmitted. Sequence=99
+[timestamp_ms=1797942964356] [ALARM] seq=100 sample_timestamp_ms=1797942964356 temp=31.2 battery=80.2 status=ALARM
+[timestamp_ms=1797942964357] [INFO] Telemetry transmitted. Sequence=100
+[timestamp_ms=1797942965355] [ALARM] seq=101 sample_timestamp_ms=1797942965355 temp=32.5 battery=80.0 status=ALARM
+[timestamp_ms=1797942965355] [INFO] Telemetry transmitted. Sequence=101
+[timestamp_ms=1797942966340] [INFO] Hub shutdown completed. Pending=0 Dropped=0.
+[timestamp_ms=1797943390367] [INFO] Virtual Sensor Hub starting.
+[timestamp_ms=1797943390368] [INFO] Sampling worker started.
+[timestamp_ms=1797943390369] [INFO] Connected to telemetry receiver at 127.0.0.1:5000
+[timestamp_ms=1797943390371] [INFO] Network workers started.
+[timestamp_ms=1797943390371] [INFO] Virtual Sensor Hub running.
+[timestamp_ms=1797943391377] [INFO] seq=1 sample_timestamp_ms=1797943391377 temp=27.5 battery=100.0 status=NORMAL
+[timestamp_ms=1797943391378] [INFO] Telemetry transmitted. Sequence=1
+[timestamp_ms=1797943392381] [INFO] seq=2 sample_timestamp_ms=1797943392381 temp=28.2 battery=99.8 status=NORMAL
+[timestamp_ms=1797943392381] [INFO] Telemetry transmitted. Sequence=2
+[timestamp_ms=1797943393366] [INFO] seq=3 sample_timestamp_ms=1797943393366 temp=29.4 battery=99.6 status=NORMAL
+[timestamp_ms=1797943393367] [INFO] Telemetry transmitted. Sequence=3
+[timestamp_ms=1797943394370] [ALARM] seq=4 sample_timestamp_ms=1797943394370 temp=31.2 battery=99.4 status=ALARM
+[timestamp_ms=1797943394370] [INFO] Telemetry transmitted. Sequence=4
+[timestamp_ms=1797943395380] [ALARM] seq=5 sample_timestamp_ms=1797943395380 temp=32.5 battery=99.2 status=ALARM
+[timestamp_ms=1797943395381] [INFO] Telemetry transmitted. Sequence=5
+[timestamp_ms=1797943396380] [INFO] seq=6 sample_timestamp_ms=1797943396380 temp=28.9 battery=99.0 status=NORMAL
+[timestamp_ms=1797943396380] [INFO] Telemetry transmitted. Sequence=6
+[timestamp_ms=1797943397380] [INFO] seq=7 sample_timestamp_ms=1797943397380 temp=27.5 battery=98.8 status=NORMAL
+[timestamp_ms=1797943397380] [INFO] Telemetry transmitted. Sequence=7
+[timestamp_ms=1797943398374] [INFO] seq=8 sample_timestamp_ms=1797943398374 temp=28.2 battery=98.6 status=NORMAL
+[timestamp_ms=1797943398374] [INFO] Telemetry transmitted. Sequence=8
+[timestamp_ms=1797943399366] [INFO] seq=9 sample_timestamp_ms=1797943399366 temp=29.4 battery=98.4 status=NORMAL
+[timestamp_ms=1797943399366] [INFO] Telemetry transmitted. Sequence=9
+[timestamp_ms=1797943400366] [ALARM] seq=10 sample_timestamp_ms=1797943400366 temp=31.2 battery=98.2 status=ALARM
+[timestamp_ms=1797943400366] [INFO] Telemetry transmitted. Sequence=10
+[timestamp_ms=1797943401373] [ALARM] seq=11 sample_timestamp_ms=1797943401373 temp=32.5 battery=98.0 status=ALARM
+[timestamp_ms=1797943401374] [INFO] Telemetry transmitted. Sequence=11
+[timestamp_ms=1797943402378] [INFO] seq=12 sample_timestamp_ms=1797943402378 temp=28.9 battery=97.8 status=NORMAL
+[timestamp_ms=1797943402378] [INFO] Telemetry transmitted. Sequence=12
+[timestamp_ms=1797943403368] [INFO] seq=13 sample_timestamp_ms=1797943403368 temp=27.5 battery=97.6 status=NORMAL
+[timestamp_ms=1797943403368] [INFO] Telemetry transmitted. Sequence=13
+[timestamp_ms=1797943404366] [INFO] seq=14 sample_timestamp_ms=1797943404366 temp=28.2 battery=97.4 status=NORMAL
+[timestamp_ms=1797943404366] [INFO] Telemetry transmitted. Sequence=14
+[timestamp_ms=1797943405366] [INFO] seq=15 sample_timestamp_ms=1797943405366 temp=29.4 battery=97.2 status=NORMAL
+[timestamp_ms=1797943405366] [INFO] Telemetry transmitted. Sequence=15
+[timestamp_ms=1797943406366] [ALARM] seq=16 sample_timestamp_ms=1797943406366 temp=31.2 battery=97.0 status=ALARM
+[timestamp_ms=1797943406366] [INFO] Telemetry transmitted. Sequence=16
+[timestamp_ms=1797943407376] [ALARM] seq=17 sample_timestamp_ms=1797943407376 temp=32.5 battery=96.8 status=ALARM
+[timestamp_ms=1797943407377] [INFO] Telemetry transmitted. Sequence=17
+[timestamp_ms=1797943408366] [INFO] seq=18 sample_timestamp_ms=1797943408366 temp=28.9 battery=96.6 status=NORMAL
+[timestamp_ms=1797943408366] [INFO] Telemetry transmitted. Sequence=18
+[timestamp_ms=1797943409379] [INFO] seq=19 sample_timestamp_ms=1797943409379 temp=27.5 battery=96.4 status=NORMAL
+[timestamp_ms=1797943409379] [INFO] Telemetry transmitted. Sequence=19
+[timestamp_ms=1797943410381] [INFO] seq=20 sample_timestamp_ms=1797943410381 temp=28.2 battery=96.2 status=NORMAL
+[timestamp_ms=1797943410381] [INFO] Telemetry transmitted. Sequence=20
+[timestamp_ms=1797943411381] [INFO] seq=21 sample_timestamp_ms=1797943411381 temp=29.4 battery=96.0 status=NORMAL
+[timestamp_ms=1797943411381] [INFO] Telemetry transmitted. Sequence=21
+[timestamp_ms=1797943412366] [ALARM] seq=22 sample_timestamp_ms=1797943412366 temp=31.2 battery=95.8 status=ALARM
+[timestamp_ms=1797943412366] [INFO] Telemetry transmitted. Sequence=22
+[timestamp_ms=1797943413376] [ALARM] seq=23 sample_timestamp_ms=1797943413376 temp=32.5 battery=95.6 status=ALARM
+[timestamp_ms=1797943413376] [INFO] Telemetry transmitted. Sequence=23
+[timestamp_ms=1797943413400] [INFO] STATUS command processed.
+[timestamp_ms=1797943414373] [INFO] seq=24 sample_timestamp_ms=1797943414373 temp=28.9 battery=95.4 status=NORMAL
+[timestamp_ms=1797943414373] [INFO] Telemetry transmitted. Sequence=24
+[timestamp_ms=1797943415377] [INFO] seq=25 sample_timestamp_ms=1797943415377 temp=27.5 battery=95.2 status=NORMAL
+[timestamp_ms=1797943415377] [INFO] Telemetry transmitted. Sequence=25
+[timestamp_ms=1797943416379] [INFO] seq=26 sample_timestamp_ms=1797943416379 temp=28.2 battery=95.0 status=NORMAL
+[timestamp_ms=1797943416379] [INFO] Telemetry transmitted. Sequence=26
+[timestamp_ms=1797943417366] [INFO] seq=27 sample_timestamp_ms=1797943417366 temp=29.4 battery=94.8 status=NORMAL
+[timestamp_ms=1797943417366] [INFO] Telemetry transmitted. Sequence=27
+[timestamp_ms=1797943418379] [ALARM] seq=28 sample_timestamp_ms=1797943418378 temp=31.2 battery=94.6 status=ALARM
+[timestamp_ms=1797943418379] [INFO] Telemetry transmitted. Sequence=28
+[timestamp_ms=1797943419381] [ALARM] seq=29 sample_timestamp_ms=1797943419380 temp=32.5 battery=94.4 status=ALARM
+[timestamp_ms=1797943419381] [INFO] Telemetry transmitted. Sequence=29
+[timestamp_ms=1797943420366] [INFO] seq=30 sample_timestamp_ms=1797943420366 temp=28.9 battery=94.2 status=NORMAL
+[timestamp_ms=1797943420366] [INFO] Telemetry transmitted. Sequence=30
+[timestamp_ms=1797943421369] [INFO] seq=31 sample_timestamp_ms=1797943421369 temp=27.5 battery=94.0 status=NORMAL
+[timestamp_ms=1797943421369] [INFO] Telemetry transmitted. Sequence=31
+[timestamp_ms=1797943422052] [WARN] Command connection lost. Network result=0 Error=0
+[timestamp_ms=1797943422052] [WARN] Network failure detected. Beginning recovery.
+[timestamp_ms=1797943422378] [INFO] seq=32 sample_timestamp_ms=1797943422378 temp=28.2 battery=93.8 status=NORMAL
+[timestamp_ms=1797943423381] [INFO] seq=33 sample_timestamp_ms=1797943423381 temp=29.4 battery=93.6 status=NORMAL
+[timestamp_ms=1797943424367] [ALARM] seq=34 sample_timestamp_ms=1797943424367 temp=31.2 battery=93.4 status=ALARM
+[timestamp_ms=1797943424399] [WARN] Connection attempt 1/5 failed. Winsock error=10061
+[timestamp_ms=1797943424399] [INFO] Waiting 2000 ms before the next connection attempt.
+[timestamp_ms=1797943425381] [ALARM] seq=35 sample_timestamp_ms=1797943425381 temp=32.5 battery=93.2 status=ALARM
+[timestamp_ms=1797943426366] [INFO] seq=36 sample_timestamp_ms=1797943426366 temp=28.9 battery=93.0 status=NORMAL
+[timestamp_ms=1797943427366] [INFO] seq=37 sample_timestamp_ms=1797943427366 temp=27.5 battery=92.8 status=NORMAL
+[timestamp_ms=1797943428367] [INFO] seq=38 sample_timestamp_ms=1797943428367 temp=28.2 battery=92.6 status=NORMAL
+[timestamp_ms=1797943428432] [WARN] Connection attempt 2/5 failed. Winsock error=10061
+[timestamp_ms=1797943428432] [INFO] Waiting 2000 ms before the next connection attempt.
+[timestamp_ms=1797943429366] [INFO] seq=39 sample_timestamp_ms=1797943429366 temp=29.4 battery=92.4 status=NORMAL
+[timestamp_ms=1797943430378] [ALARM] seq=40 sample_timestamp_ms=1797943430378 temp=31.2 battery=92.2 status=ALARM
+[timestamp_ms=1797943431367] [ALARM] seq=41 sample_timestamp_ms=1797943431366 temp=32.5 battery=92.0 status=ALARM
+[timestamp_ms=1797943432366] [INFO] seq=42 sample_timestamp_ms=1797943432366 temp=28.9 battery=91.8 status=NORMAL
+[timestamp_ms=1797943432451] [WARN] Connection attempt 3/5 failed. Winsock error=10061
+[timestamp_ms=1797943432451] [INFO] Waiting 2000 ms before the next connection attempt.
+[timestamp_ms=1797943433378] [INFO] seq=43 sample_timestamp_ms=1797943433378 temp=27.5 battery=91.6 status=NORMAL
+[timestamp_ms=1797943433378] [WARN] Queue full. Sample dropped. Sequence=43
+[timestamp_ms=1797943434378] [INFO] seq=44 sample_timestamp_ms=1797943434378 temp=28.2 battery=91.4 status=NORMAL
+[timestamp_ms=1797943434378] [WARN] Queue full. Sample dropped. Sequence=44
+[timestamp_ms=1797943435369] [INFO] seq=45 sample_timestamp_ms=1797943435369 temp=29.4 battery=91.2 status=NORMAL
+[timestamp_ms=1797943435370] [WARN] Queue full. Sample dropped. Sequence=45
+[timestamp_ms=1797943436366] [ALARM] seq=46 sample_timestamp_ms=1797943436366 temp=31.2 battery=91.0 status=ALARM
+[timestamp_ms=1797943436366] [WARN] Queue full. Sample dropped. Sequence=46
+[timestamp_ms=1797943436498] [WARN] Connection attempt 4/5 failed. Winsock error=10061
+[timestamp_ms=1797943436499] [INFO] Waiting 2000 ms before the next connection attempt.
+[timestamp_ms=1797943437374] [ALARM] seq=47 sample_timestamp_ms=1797943437374 temp=32.5 battery=90.8 status=ALARM
+[timestamp_ms=1797943437375] [WARN] Queue full. Sample dropped. Sequence=47
+[timestamp_ms=1797943438366] [INFO] seq=48 sample_timestamp_ms=1797943438366 temp=28.9 battery=90.6 status=NORMAL
+[timestamp_ms=1797943438366] [WARN] Queue full. Sample dropped. Sequence=48
+[timestamp_ms=1797943439372] [INFO] seq=49 sample_timestamp_ms=1797943439372 temp=27.5 battery=90.4 status=NORMAL
+[timestamp_ms=1797943439372] [WARN] Queue full. Sample dropped. Sequence=49
+[timestamp_ms=1797943440376] [INFO] seq=50 sample_timestamp_ms=1797943440376 temp=28.2 battery=90.2 status=NORMAL
+[timestamp_ms=1797943440377] [WARN] Queue full. Sample dropped. Sequence=50
+[timestamp_ms=1797943440531] [WARN] Connection attempt 5/5 failed. Winsock error=10061
+[timestamp_ms=1797943440531] [ERROR] Network connection recovery exhausted all 5 attempts.
+[timestamp_ms=1797943440531] [WARN] Recovery attempt group exhausted. Retrying after a delay.
+[timestamp_ms=1797943441375] [INFO] seq=51 sample_timestamp_ms=1797943441375 temp=29.4 battery=90.0 status=NORMAL
+[timestamp_ms=1797943441375] [WARN] Queue full. Sample dropped. Sequence=51
+[timestamp_ms=1797943442377] [ALARM] seq=52 sample_timestamp_ms=1797943442377 temp=31.2 battery=89.8 status=ALARM
+[timestamp_ms=1797943442377] [WARN] Queue full. Sample dropped. Sequence=52
+[timestamp_ms=1797943443379] [ALARM] seq=53 sample_timestamp_ms=1797943443379 temp=32.5 battery=89.6 status=ALARM
+[timestamp_ms=1797943443379] [WARN] Queue full. Sample dropped. Sequence=53
+[timestamp_ms=1797943444381] [INFO] seq=54 sample_timestamp_ms=1797943444381 temp=28.9 battery=89.4 status=NORMAL
+[timestamp_ms=1797943444381] [WARN] Queue full. Sample dropped. Sequence=54
+[timestamp_ms=1797943444589] [WARN] Connection attempt 1/5 failed. Winsock error=10061
+[timestamp_ms=1797943444590] [INFO] Waiting 2000 ms before the next connection attempt.
+[timestamp_ms=1797943445366] [INFO] seq=55 sample_timestamp_ms=1797943445366 temp=27.5 battery=89.2 status=NORMAL
+[timestamp_ms=1797943445366] [WARN] Queue full. Sample dropped. Sequence=55
+[timestamp_ms=1797943446366] [INFO] seq=56 sample_timestamp_ms=1797943446366 temp=28.2 battery=89.0 status=NORMAL
+[timestamp_ms=1797943446366] [WARN] Queue full. Sample dropped. Sequence=56
+[timestamp_ms=1797943447366] [INFO] seq=57 sample_timestamp_ms=1797943447366 temp=29.4 battery=88.8 status=NORMAL
+[timestamp_ms=1797943447366] [WARN] Queue full. Sample dropped. Sequence=57
+[timestamp_ms=1797943448367] [ALARM] seq=58 sample_timestamp_ms=1797943448366 temp=31.2 battery=88.6 status=ALARM
+[timestamp_ms=1797943448367] [WARN] Queue full. Sample dropped. Sequence=58
+[timestamp_ms=1797943448620] [WARN] Connection attempt 2/5 failed. Winsock error=10061
+[timestamp_ms=1797943448620] [INFO] Waiting 2000 ms before the next connection attempt.
+[timestamp_ms=1797943449377] [ALARM] seq=59 sample_timestamp_ms=1797943449377 temp=32.5 battery=88.4 status=ALARM
+[timestamp_ms=1797943449377] [WARN] Queue full. Sample dropped. Sequence=59
+[timestamp_ms=1797943450367] [INFO] seq=60 sample_timestamp_ms=1797943450367 temp=28.9 battery=88.2 status=NORMAL
+[timestamp_ms=1797943450367] [WARN] Queue full. Sample dropped. Sequence=60
+[timestamp_ms=1797943451368] [INFO] seq=61 sample_timestamp_ms=1797943451368 temp=27.5 battery=88.0 status=NORMAL
+[timestamp_ms=1797943451368] [WARN] Queue full. Sample dropped. Sequence=61
+[timestamp_ms=1797943452366] [INFO] seq=62 sample_timestamp_ms=1797943452366 temp=28.2 battery=87.8 status=NORMAL
+[timestamp_ms=1797943452367] [WARN] Queue full. Sample dropped. Sequence=62
+[timestamp_ms=1797943452656] [WARN] Connection attempt 3/5 failed. Winsock error=10061
+[timestamp_ms=1797943452656] [INFO] Waiting 2000 ms before the next connection attempt.
+[timestamp_ms=1797943453383] [INFO] seq=63 sample_timestamp_ms=1797943453383 temp=29.4 battery=87.6 status=NORMAL
+[timestamp_ms=1797943453383] [WARN] Queue full. Sample dropped. Sequence=63
+[timestamp_ms=1797943453807] [WARN] 10 samples remained unsent during shutdown.
+[timestamp_ms=1797943453807] [INFO] Hub shutdown completed. Pending=10 Dropped=21.
+[timestamp_ms=1797944363307] [INFO] Virtual Sensor Hub starting.
+[timestamp_ms=1797944363309] [INFO] Sampling worker started.
+[timestamp_ms=1797944363311] [INFO] Connected to telemetry receiver at 127.0.0.1:5000
+[timestamp_ms=1797944363313] [INFO] Network workers started.
+[timestamp_ms=1797944363313] [INFO] Virtual Sensor Hub running.
+[timestamp_ms=1797944364318] [INFO] seq=1 sample_timestamp_ms=1797944364317 temp=27.5 battery=100.0 status=NORMAL
+[timestamp_ms=1797944364318] [INFO] Telemetry transmitted. Sequence=1
+[timestamp_ms=1797944365317] [INFO] seq=2 sample_timestamp_ms=1797944365317 temp=28.2 battery=99.8 status=NORMAL
+[timestamp_ms=1797944365318] [INFO] Telemetry transmitted. Sequence=2
+[timestamp_ms=1797944366304] [INFO] seq=3 sample_timestamp_ms=1797944366304 temp=29.4 battery=99.6 status=NORMAL
+[timestamp_ms=1797944366305] [INFO] Telemetry transmitted. Sequence=3
+[timestamp_ms=1797944367306] [ALARM] seq=4 sample_timestamp_ms=1797944367306 temp=31.2 battery=99.4 status=ALARM
+[timestamp_ms=1797944367306] [INFO] Telemetry transmitted. Sequence=4
+[timestamp_ms=1797944368307] [ALARM] seq=5 sample_timestamp_ms=1797944368307 temp=32.5 battery=99.2 status=ALARM
+[timestamp_ms=1797944368307] [INFO] Telemetry transmitted. Sequence=5
+[timestamp_ms=1797944369305] [INFO] seq=6 sample_timestamp_ms=1797944369305 temp=28.9 battery=99.0 status=NORMAL
+[timestamp_ms=1797944369305] [INFO] Telemetry transmitted. Sequence=6
+[timestamp_ms=1797944370304] [INFO] seq=7 sample_timestamp_ms=1797944370304 temp=27.5 battery=98.8 status=NORMAL
+[timestamp_ms=1797944370304] [INFO] Telemetry transmitted. Sequence=7
+[timestamp_ms=1797944371317] [INFO] seq=8 sample_timestamp_ms=1797944371317 temp=28.2 battery=98.6 status=NORMAL
+[timestamp_ms=1797944371317] [INFO] Telemetry transmitted. Sequence=8
+[timestamp_ms=1797944372311] [INFO] seq=9 sample_timestamp_ms=1797944372311 temp=29.4 battery=98.4 status=NORMAL
+[timestamp_ms=1797944372312] [INFO] Telemetry transmitted. Sequence=9
+[timestamp_ms=1797944373313] [ALARM] seq=10 sample_timestamp_ms=1797944373312 temp=31.2 battery=98.2 status=ALARM
+[timestamp_ms=1797944373313] [INFO] Telemetry transmitted. Sequence=10
+[timestamp_ms=1797944374304] [ALARM] seq=11 sample_timestamp_ms=1797944374304 temp=32.5 battery=98.0 status=ALARM
+[timestamp_ms=1797944374304] [INFO] Telemetry transmitted. Sequence=11
+[timestamp_ms=1797944375099] [INFO] STATUS command processed.
+[timestamp_ms=1797944375316] [INFO] seq=12 sample_timestamp_ms=1797944375315 temp=28.9 battery=97.8 status=NORMAL
+[timestamp_ms=1797944375316] [INFO] Telemetry transmitted. Sequence=12
+[timestamp_ms=1797944376317] [INFO] seq=13 sample_timestamp_ms=1797944376317 temp=27.5 battery=97.6 status=NORMAL
+[timestamp_ms=1797944376317] [INFO] Telemetry transmitted. Sequence=13
+[timestamp_ms=1797944377319] [INFO] seq=14 sample_timestamp_ms=1797944377319 temp=28.2 battery=97.4 status=NORMAL
+[timestamp_ms=1797944377320] [INFO] Telemetry transmitted. Sequence=14
+[timestamp_ms=1797944378307] [INFO] seq=15 sample_timestamp_ms=1797944378307 temp=29.4 battery=97.2 status=NORMAL
+[timestamp_ms=1797944378307] [INFO] Telemetry transmitted. Sequence=15
+[timestamp_ms=1797944379310] [ALARM] seq=16 sample_timestamp_ms=1797944379309 temp=31.2 battery=97.0 status=ALARM
+[timestamp_ms=1797944379310] [INFO] Telemetry transmitted. Sequence=16
+[timestamp_ms=1797944380312] [ALARM] seq=17 sample_timestamp_ms=1797944380312 temp=32.5 battery=96.8 status=ALARM
+[timestamp_ms=1797944380312] [INFO] Telemetry transmitted. Sequence=17
+[timestamp_ms=1797944381319] [INFO] seq=18 sample_timestamp_ms=1797944381318 temp=28.9 battery=96.6 status=NORMAL
+[timestamp_ms=1797944381319] [INFO] Telemetry transmitted. Sequence=18
+[timestamp_ms=1797944382316] [INFO] seq=19 sample_timestamp_ms=1797944382316 temp=27.5 battery=96.4 status=NORMAL
+[timestamp_ms=1797944382316] [INFO] Telemetry transmitted. Sequence=19
+[timestamp_ms=1797944383319] [INFO] seq=20 sample_timestamp_ms=1797944383319 temp=28.2 battery=96.2 status=NORMAL
+[timestamp_ms=1797944383320] [INFO] Telemetry transmitted. Sequence=20
+[timestamp_ms=1797944384318] [INFO] seq=21 sample_timestamp_ms=1797944384318 temp=29.4 battery=96.0 status=NORMAL
+[timestamp_ms=1797944384319] [INFO] Telemetry transmitted. Sequence=21
+[timestamp_ms=1797944384404] [WARN] Command connection lost. Network result=0 Error=0
+[timestamp_ms=1797944384404] [WARN] Network failure detected. Beginning recovery.
+[timestamp_ms=1797944385305] [ALARM] seq=22 sample_timestamp_ms=1797944385305 temp=31.2 battery=95.8 status=ALARM
+[timestamp_ms=1797944386321] [ALARM] seq=23 sample_timestamp_ms=1797944386320 temp=32.5 battery=95.6 status=ALARM
+[timestamp_ms=1797944386870] [WARN] Connection attempt 1/5 failed. Winsock error=10061
+[timestamp_ms=1797944386870] [INFO] Waiting 2000 ms before the next connection attempt.
+[timestamp_ms=1797944387319] [INFO] seq=24 sample_timestamp_ms=1797944387319 temp=28.9 battery=95.4 status=NORMAL
+[timestamp_ms=1797944388320] [INFO] seq=25 sample_timestamp_ms=1797944388320 temp=27.5 battery=95.2 status=NORMAL
+[timestamp_ms=1797944389307] [INFO] seq=26 sample_timestamp_ms=1797944389306 temp=28.2 battery=95.0 status=NORMAL
+[timestamp_ms=1797944390309] [INFO] seq=27 sample_timestamp_ms=1797944390308 temp=29.4 battery=94.8 status=NORMAL
+[timestamp_ms=1797944390907] [WARN] Connection attempt 2/5 failed. Winsock error=10061
+[timestamp_ms=1797944390907] [INFO] Waiting 2000 ms before the next connection attempt.
+[timestamp_ms=1797944391311] [ALARM] seq=28 sample_timestamp_ms=1797944391311 temp=31.2 battery=94.6 status=ALARM
+[timestamp_ms=1797944392313] [ALARM] seq=29 sample_timestamp_ms=1797944392313 temp=32.5 battery=94.4 status=ALARM
+[timestamp_ms=1797944392918] [INFO] Connected to telemetry receiver at 127.0.0.1:5000
+[timestamp_ms=1797944392921] [INFO] Telemetry transmitted. Sequence=22
+[timestamp_ms=1797944392921] [INFO] Telemetry transmitted. Sequence=23
+[timestamp_ms=1797944392921] [INFO] Telemetry transmitted. Sequence=24
+[timestamp_ms=1797944392921] [INFO] Telemetry transmitted. Sequence=25
+[timestamp_ms=1797944392921] [INFO] Telemetry transmitted. Sequence=26
+[timestamp_ms=1797944392921] [INFO] Telemetry transmitted. Sequence=27
+[timestamp_ms=1797944392921] [INFO] Telemetry transmitted. Sequence=28
+[timestamp_ms=1797944392921] [INFO] Telemetry transmitted. Sequence=29
+[timestamp_ms=1797944392923] [INFO] Network workers started.
+[timestamp_ms=1797944392923] [INFO] Network communication successfully recovered.
+[timestamp_ms=1797944393316] [INFO] seq=30 sample_timestamp_ms=1797944393316 temp=28.9 battery=94.2 status=NORMAL
+[timestamp_ms=1797944393317] [INFO] Telemetry transmitted. Sequence=30
+[timestamp_ms=1797944394305] [INFO] seq=31 sample_timestamp_ms=1797944394305 temp=27.5 battery=94.0 status=NORMAL
+[timestamp_ms=1797944394305] [INFO] Telemetry transmitted. Sequence=31
+[timestamp_ms=1797944395311] [INFO] seq=32 sample_timestamp_ms=1797944395311 temp=28.2 battery=93.8 status=NORMAL
+[timestamp_ms=1797944395311] [INFO] Telemetry transmitted. Sequence=32
+[timestamp_ms=1797944395906] [INFO] STATUS command processed.
+[timestamp_ms=1797944396316] [INFO] seq=33 sample_timestamp_ms=1797944396316 temp=29.4 battery=93.6 status=NORMAL
+[timestamp_ms=1797944396317] [INFO] Telemetry transmitted. Sequence=33
+[timestamp_ms=1797944397305] [ALARM] seq=34 sample_timestamp_ms=1797944397304 temp=31.2 battery=93.4 status=ALARM
+[timestamp_ms=1797944397305] [INFO] Telemetry transmitted. Sequence=34
+[timestamp_ms=1797944398304] [ALARM] seq=35 sample_timestamp_ms=1797944398303 temp=32.5 battery=93.2 status=ALARM
+[timestamp_ms=1797944398304] [INFO] Telemetry transmitted. Sequence=35
+[timestamp_ms=1797944399304] [INFO] seq=36 sample_timestamp_ms=1797944399304 temp=28.9 battery=93.0 status=NORMAL
+[timestamp_ms=1797944399304] [INFO] Telemetry transmitted. Sequence=36
+[timestamp_ms=1797944400304] [INFO] seq=37 sample_timestamp_ms=1797944400304 temp=27.5 battery=92.8 status=NORMAL
+[timestamp_ms=1797944400304] [INFO] Telemetry transmitted. Sequence=37
+[timestamp_ms=1797944401304] [INFO] seq=38 sample_timestamp_ms=1797944401304 temp=28.2 battery=92.6 status=NORMAL
+[timestamp_ms=1797944401304] [INFO] Telemetry transmitted. Sequence=38
+[timestamp_ms=1797944402304] [INFO] seq=39 sample_timestamp_ms=1797944402304 temp=29.4 battery=92.4 status=NORMAL
+[timestamp_ms=1797944402304] [INFO] Telemetry transmitted. Sequence=39
+[timestamp_ms=1797944403305] [ALARM] seq=40 sample_timestamp_ms=1797944403305 temp=31.2 battery=92.2 status=ALARM
+[timestamp_ms=1797944403305] [INFO] Telemetry transmitted. Sequence=40
+[timestamp_ms=1797944404304] [ALARM] seq=41 sample_timestamp_ms=1797944404304 temp=32.5 battery=92.0 status=ALARM
+[timestamp_ms=1797944404304] [INFO] Telemetry transmitted. Sequence=41
+[timestamp_ms=1797944405304] [INFO] seq=42 sample_timestamp_ms=1797944405304 temp=28.9 battery=91.8 status=NORMAL
+[timestamp_ms=1797944405304] [INFO] Telemetry transmitted. Sequence=42
+[timestamp_ms=1797944406305] [INFO] seq=43 sample_timestamp_ms=1797944406304 temp=27.5 battery=91.6 status=NORMAL
+[timestamp_ms=1797944406305] [INFO] Telemetry transmitted. Sequence=43
+[timestamp_ms=1797944407314] [INFO] seq=44 sample_timestamp_ms=1797944407311 temp=28.2 battery=91.4 status=NORMAL
+[timestamp_ms=1797944407314] [INFO] Telemetry transmitted. Sequence=44
+[timestamp_ms=1797944408306] [INFO] seq=45 sample_timestamp_ms=1797944408305 temp=29.4 battery=91.2 status=NORMAL
+[timestamp_ms=1797944408306] [INFO] Telemetry transmitted. Sequence=45
+[timestamp_ms=1797944409304] [ALARM] seq=46 sample_timestamp_ms=1797944409304 temp=31.2 battery=91.0 status=ALARM
+[timestamp_ms=1797944409305] [INFO] Telemetry transmitted. Sequence=46
+[timestamp_ms=1797944410305] [ALARM] seq=47 sample_timestamp_ms=1797944410305 temp=32.5 battery=90.8 status=ALARM
+[timestamp_ms=1797944410305] [INFO] Telemetry transmitted. Sequence=47
+[timestamp_ms=1797944411304] [INFO] seq=48 sample_timestamp_ms=1797944411304 temp=28.9 battery=90.6 status=NORMAL
+[timestamp_ms=1797944411304] [INFO] Telemetry transmitted. Sequence=48
+[timestamp_ms=1797944412305] [INFO] seq=49 sample_timestamp_ms=1797944412305 temp=27.5 battery=90.4 status=NORMAL
+[timestamp_ms=1797944412305] [INFO] Telemetry transmitted. Sequence=49
+[timestamp_ms=1797944413304] [INFO] seq=50 sample_timestamp_ms=1797944413304 temp=28.2 battery=90.2 status=NORMAL
+[timestamp_ms=1797944413305] [INFO] Telemetry transmitted. Sequence=50
+[timestamp_ms=1797944414305] [INFO] seq=51 sample_timestamp_ms=1797944414305 temp=29.4 battery=90.0 status=NORMAL
+[timestamp_ms=1797944414305] [INFO] Telemetry transmitted. Sequence=51
+[timestamp_ms=1797944415319] [ALARM] seq=52 sample_timestamp_ms=1797944415319 temp=31.2 battery=89.8 status=ALARM
+[timestamp_ms=1797944415319] [INFO] Telemetry transmitted. Sequence=52
+[timestamp_ms=1797944416306] [ALARM] seq=53 sample_timestamp_ms=1797944416306 temp=32.5 battery=89.6 status=ALARM
+[timestamp_ms=1797944416306] [INFO] Telemetry transmitted. Sequence=53
+[timestamp_ms=1797944417318] [INFO] seq=54 sample_timestamp_ms=1797944417318 temp=28.9 battery=89.4 status=NORMAL
+[timestamp_ms=1797944417318] [INFO] Telemetry transmitted. Sequence=54
+[timestamp_ms=1797944418306] [INFO] seq=55 sample_timestamp_ms=1797944418305 temp=27.5 battery=89.2 status=NORMAL
+[timestamp_ms=1797944418306] [INFO] Telemetry transmitted. Sequence=55
+[timestamp_ms=1797944419315] [INFO] seq=56 sample_timestamp_ms=1797944419315 temp=28.2 battery=89.0 status=NORMAL
+[timestamp_ms=1797944419315] [INFO] Telemetry transmitted. Sequence=56
+[timestamp_ms=1797944420308] [INFO] seq=57 sample_timestamp_ms=1797944420308 temp=29.4 battery=88.8 status=NORMAL
+[timestamp_ms=1797944420308] [INFO] Telemetry transmitted. Sequence=57
+[timestamp_ms=1797944421317] [ALARM] seq=58 sample_timestamp_ms=1797944421317 temp=31.2 battery=88.6 status=ALARM
+[timestamp_ms=1797944421317] [INFO] Telemetry transmitted. Sequence=58
+[timestamp_ms=1797944422309] [ALARM] seq=59 sample_timestamp_ms=1797944422309 temp=32.5 battery=88.4 status=ALARM
+[timestamp_ms=1797944422309] [INFO] Telemetry transmitted. Sequence=59
+[timestamp_ms=1797944423305] [INFO] seq=60 sample_timestamp_ms=1797944423305 temp=28.9 battery=88.2 status=NORMAL
+[timestamp_ms=1797944423305] [INFO] Telemetry transmitted. Sequence=60
+[timestamp_ms=1797944424316] [INFO] seq=61 sample_timestamp_ms=1797944424316 temp=27.5 battery=88.0 status=NORMAL
+[timestamp_ms=1797944424316] [INFO] Telemetry transmitted. Sequence=61
+[timestamp_ms=1797944425305] [INFO] seq=62 sample_timestamp_ms=1797944425305 temp=28.2 battery=87.8 status=NORMAL
+[timestamp_ms=1797944425305] [INFO] Telemetry transmitted. Sequence=62
+[timestamp_ms=1797944426308] [INFO] seq=63 sample_timestamp_ms=1797944426305 temp=29.4 battery=87.6 status=NORMAL
+[timestamp_ms=1797944426309] [INFO] Telemetry transmitted. Sequence=63
+[timestamp_ms=1797944427310] [ALARM] seq=64 sample_timestamp_ms=1797944427309 temp=31.2 battery=87.4 status=ALARM
+[timestamp_ms=1797944427310] [INFO] Telemetry transmitted. Sequence=64
+[timestamp_ms=1797944428317] [ALARM] seq=65 sample_timestamp_ms=1797944428317 temp=32.5 battery=87.2 status=ALARM
+[timestamp_ms=1797944428318] [INFO] Telemetry transmitted. Sequence=65
+[timestamp_ms=1797944429305] [INFO] seq=66 sample_timestamp_ms=1797944429305 temp=28.9 battery=87.0 status=NORMAL
+[timestamp_ms=1797944429305] [INFO] Telemetry transmitted. Sequence=66
+[timestamp_ms=1797944430305] [INFO] seq=67 sample_timestamp_ms=1797944430305 temp=27.5 battery=86.8 status=NORMAL
+[timestamp_ms=1797944430305] [INFO] Telemetry transmitted. Sequence=67
+[timestamp_ms=1797944431306] [INFO] seq=68 sample_timestamp_ms=1797944431306 temp=28.2 battery=86.6 status=NORMAL
+[timestamp_ms=1797944431306] [INFO] Telemetry transmitted. Sequence=68
+[timestamp_ms=1797944432319] [INFO] seq=69 sample_timestamp_ms=1797944432318 temp=29.4 battery=86.4 status=NORMAL
+[timestamp_ms=1797944432319] [INFO] Telemetry transmitted. Sequence=69
+[timestamp_ms=1797944432362] [WARN] Command connection lost. Network result=0 Error=10061
+[timestamp_ms=1797944432362] [WARN] Network failure detected. Beginning recovery.
+[timestamp_ms=1797944433305] [ALARM] seq=70 sample_timestamp_ms=1797944433305 temp=31.2 battery=86.2 status=ALARM
+[timestamp_ms=1797944434318] [ALARM] seq=71 sample_timestamp_ms=1797944434318 temp=32.5 battery=86.0 status=ALARM
+[timestamp_ms=1797944434887] [WARN] Connection attempt 1/5 failed. Winsock error=10061
+[timestamp_ms=1797944434887] [INFO] Waiting 2000 ms before the next connection attempt.
+[timestamp_ms=1797944435319] [INFO] seq=72 sample_timestamp_ms=1797944435318 temp=28.9 battery=85.8 status=NORMAL
+[timestamp_ms=1797944436305] [INFO] seq=73 sample_timestamp_ms=1797944436305 temp=27.5 battery=85.6 status=NORMAL
+[timestamp_ms=1797944437305] [INFO] seq=74 sample_timestamp_ms=1797944437305 temp=28.2 battery=85.4 status=NORMAL
+[timestamp_ms=1797944438906] [WARN] Connection attempt 2/5 failed. Winsock error=10061
+[timestamp_ms=1797944438906] [INFO] Waiting 2000 ms before the next connection attempt.
+[timestamp_ms=1797944438907] [WARN] 5 samples remained unsent during shutdown.
+[timestamp_ms=1797944438907] [INFO] Hub shutdown completed. Pending=5 Dropped=0.

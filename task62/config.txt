@@ -1,0 +1,7 @@
+# Virtual Sensor Hub Configuration
+
+sampling_interval_ms=1000
+temperature_threshold=30.0
+queue_capacity=10
+target_ip=127.0.0.1
+target_port=5000
