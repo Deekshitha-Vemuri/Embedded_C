@@ -1,111 +1,47 @@
 
 #include <stdio.h>
-#include <string.h>
 
 #include "uart_task.h"
 #include "telemetry.h"
-#include "config.h"
-
-#include "driver/uart.h"
+#include "command_handler.h"
+#include <stdbool.h>
 #include "esp_log.h"
+
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
 static const char *TAG = "UART_TASK";
+/* ADD THESE */
+static TaskHandle_t uart_tx_task_handle = NULL;
+static TaskHandle_t uart_rx_task_handle = NULL;
+#define UART_TASK_STACK_SIZE  4096
+#define UART_TASK_PRIORITY    5
+#define COMMAND_BUFFER_SIZE   64
 
-/* Initialize UART0 */
-esp_err_t uart_comm_init(void)
+
+/* ============================================================
+   1. TRANSMIT SENSOR TELEMETRY
+   ============================================================ */
+
+static void uart_send_telemetry(const telemetry_data_t *data)
 {
-    uart_config_t uart_config = {
-        .baud_rate = UART_BAUD_RATE,
-        .data_bits = UART_DATA_8_BITS,
-        .parity = UART_PARITY_DISABLE,
-        .stop_bits = UART_STOP_BITS_1,
-        .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
-        .source_clk = UART_SCLK_DEFAULT
-    };
-
-    esp_err_t result = uart_driver_install(
-        UART_PORT,
-        UART_RX_BUFFER_SIZE,
-        UART_TX_BUFFER_SIZE,
-        0,
-        NULL,
-        0
-    );
-
-    if (result != ESP_OK)
-    {
-        return result;
-    }
-
-    result = uart_param_config(UART_PORT, &uart_config);
-
-    if (result != ESP_OK)
-    {
-        uart_driver_delete(UART_PORT);
-        return result;
-    }
-
-    result = uart_set_pin(
-        UART_PORT,
-        UART_TX_GPIO,
-        UART_RX_GPIO,
-        UART_PIN_NO_CHANGE,
-        UART_PIN_NO_CHANGE
-    );
-
-    if (result != ESP_OK)
-    {
-        uart_driver_delete(UART_PORT);
-        return result;
-    }
-
-    return ESP_OK;
-}
-
-
-/* Convert telemetry into a CSV record and transmit it */
-static esp_err_t uart_send_telemetry(
-    const telemetry_data_t *data)
-{
-    char message[128];
-
-    int length = snprintf(
-        message,
-        sizeof(message),
-        "DATA,%lu,%llu,%d,%lu,%lu\n",
-        (unsigned long)data->sequence_number,
-        (unsigned long long)data->captured_at_us,
-        (int)data->temperature_centi_c,
-        (unsigned long)data->pressure_pa,
-        (unsigned long)data->humidity_milli_percent
-    );
-
-    if (length < 0 || length >= sizeof(message))
-    {
-        return ESP_ERR_INVALID_SIZE;
-    }
-
-    int bytes_written = uart_write_bytes(
-        UART_PORT,
-        message,
-        length
-    );
-
-    if (bytes_written != length)
-    {
-        return ESP_FAIL;
-    }
-
-    return ESP_OK;
+    ESP_LOGI(TAG,
+             "DATA,%lu,%llu,%d,%lu,%lu",
+             (unsigned long)data->sequence_number,
+             (unsigned long long)data->captured_at_us,
+             (int)data->temperature_centi_c,
+             (unsigned long)data->pressure_pa,
+             (unsigned long)data->humidity_milli_percent);
 }
 
 
 /* Consume telemetry records from the UART queue */
 static void uart_communication_task(void *pvParameters)
 {
+	 (void)pvParameters;
     telemetry_data_t data;
+
+    ESP_LOGI(TAG, "UART telemetry consumer started");
 
     while (1)
     {
@@ -114,34 +50,171 @@ static void uart_communication_task(void *pvParameters)
                 &data,
                 portMAX_DELAY) == pdPASS)
         {
-            esp_err_t result = uart_send_telemetry(&data);
-
-            if (result != ESP_OK)
-            {
-                /* Transmission failure will be handled
-                   by our diagnostics stage. */
-            }
+            uart_send_telemetry(&data);
         }
     }
 }
 
 
-/* Create the UART consumer task */
+/* ============================================================
+   2. PROCESS RECEIVED COMMANDS
+   ============================================================ */
+
+static void uart_process_command(const char *text)
+{
+    device_command_t command;
+
+    esp_err_t result = command_parse(text, &command);
+
+    if (result != ESP_OK)
+    {
+        ESP_LOGW(TAG, "RESPONSE,ERROR,UNKNOWN_COMMAND");
+        return;
+    }
+
+    if (xQueueSend(g_command_queue, &command, 0) != pdPASS)
+    {
+        ESP_LOGW(TAG, "RESPONSE,ERROR,COMMAND_QUEUE_FULL");
+        return;
+    }
+
+    ESP_LOGI(TAG, "RESPONSE,ACCEPTED,%s", text);
+}
+
+
+/* ============================================================
+   3. RECEIVE COMMANDS FROM PC
+   ============================================================ */
+
+static void uart_command_task(void *pvParameters)
+{
+	  (void)pvParameters;
+    char command_buffer[COMMAND_BUFFER_SIZE];
+
+    size_t index = 0;
+    bool buffer_overflow = false;
+
+    ESP_LOGI(TAG, "UART command receiver started");
+
+    while (1)
+    {
+        int received_char = getchar();
+
+        if (received_char == EOF)
+        {
+            vTaskDelay(pdMS_TO_TICKS(10));
+            continue;
+        }
+
+        char ch = (char)received_char;
+
+        /* Ignore carriage return */
+        if (ch == '\r')
+        {
+            continue;
+        }
+
+        /* Newline indicates a complete command */
+        if (ch == '\n')
+        {
+            if (!buffer_overflow && index > 0)
+            {
+                command_buffer[index] = '\0';
+
+                uart_process_command(command_buffer);
+            }
+            else if (buffer_overflow)
+            {
+                ESP_LOGW(TAG,
+                         "RESPONSE,ERROR,COMMAND_TOO_LONG");
+            }
+
+            /* Reset buffer for the next command */
+            index = 0;
+            buffer_overflow = false;
+
+            continue;
+        }
+
+        /* Ignore remaining characters of an oversized command */
+        if (buffer_overflow)
+        {
+            continue;
+        }
+
+        /* Prevent buffer overflow */
+        if (index < COMMAND_BUFFER_SIZE - 1)
+        {
+            command_buffer[index++] = ch;
+        }
+        else
+        {
+            buffer_overflow = true;
+        }
+    }
+}
+
+
+/* ============================================================
+   4. START UART COMMUNICATION TASKS
+   ============================================================ */
+
+
 esp_err_t uart_task_start(void)
 {
-    if (g_uart_telemetry_queue == NULL)
+    if (g_uart_telemetry_queue == NULL ||
+        g_command_queue == NULL)
     {
         return ESP_ERR_INVALID_STATE;
     }
 
-    BaseType_t result = xTaskCreate(
+    /* Prevent duplicate task creation. */
+    if (uart_tx_task_handle != NULL ||
+        uart_rx_task_handle != NULL)
+    {
+        return ESP_ERR_INVALID_STATE;
+    }
+
+    /* Create telemetry transmission task. */
+    BaseType_t tx_result = xTaskCreate(
         uart_communication_task,
-        "uart_task",
+        "uart_tx",
         UART_TASK_STACK_SIZE,
         NULL,
         UART_TASK_PRIORITY,
-        NULL
+        &uart_tx_task_handle
     );
 
-    return (result == pdPASS) ? ESP_OK : ESP_ERR_NO_MEM;
+    if (tx_result != pdPASS)
+    {
+        uart_tx_task_handle = NULL;
+        ESP_LOGE(TAG, "Failed to create UART TX task");
+        return ESP_ERR_NO_MEM;
+    }
+
+    /* Create command reception task. */
+    BaseType_t rx_result = xTaskCreate(
+        uart_command_task,
+        "uart_rx",
+        UART_TASK_STACK_SIZE,
+        NULL,
+        UART_TASK_PRIORITY,
+        &uart_rx_task_handle
+    );
+
+    if (rx_result != pdPASS)
+    {
+        ESP_LOGE(TAG, "Failed to create UART RX task");
+
+        /* Clean up the already-created TX task. */
+        vTaskDelete(uart_tx_task_handle);
+        uart_tx_task_handle = NULL;
+        uart_rx_task_handle = NULL;
+
+        return ESP_ERR_NO_MEM;
+    }
+
+    ESP_LOGI(TAG, "UART communication tasks started");
+
+    return ESP_OK;
 }

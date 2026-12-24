@@ -1,7 +1,8 @@
 
 #ifndef CONFIG_H
 #define CONFIG_H
-
+#define WIFI_SSID       "IST_NEW"
+#define WIFI_PASSWORD   "Togana99@202407"
 /*
  * ============================================================
  * PROJECT CONFIGURATION
@@ -29,6 +30,13 @@
 #define I2C_PROBE_TIMEOUT_MS       1000
 #define I2C_TRANSACTION_TIMEOUT_MS 1000
 
+/* Firebase device account */
+#define FIREBASE_DEVICE_EMAIL       "test@gmail.com"
+#define FIREBASE_DEVICE_PASSWORD    "123456"
+
+/* Firebase authentication endpoint */
+#define FIREBASE_AUTH_URL \
+    "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword"
 
 /* ==================== BME680 CONFIGURATION ==================== */
 
@@ -54,7 +62,6 @@
 #define UART_BAUD_RATE             115200
 
 // Maximum command length received from PC
-#define UART_COMMAND_BUFFER_SIZE   32
 
 // Maximum time allowed for one BME680 measurement
 #define BME680_MEASUREMENT_TIMEOUT_MS  1000

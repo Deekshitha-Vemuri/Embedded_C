@@ -1,11 +1,14 @@
 
 #include "esp_log.h"
+#include " wifi_manager.h"
 #include "bme680.h"
 #include "telemetry.h"
 #include "sensor_task.h"
 #include "uart_task.h"
+#include "command_handler.h"
 
 static const char *TAG = "MAIN";
+
 
 void app_main(void)
 {
@@ -48,7 +51,16 @@ void app_main(void)
         return;
     }
 
-    /* 5. Start periodic sensor sampling */
+    /* 5. Initialize command queue */
+    result = command_handler_init();
+
+    if (result != ESP_OK)
+    {
+        ESP_LOGE(TAG, "Command handler initialization failed");
+        return;
+    }
+
+    /* 6. Start sensor sampling task */
     result = sensor_task_start();
 
     if (result != ESP_OK)
@@ -57,40 +69,32 @@ void app_main(void)
         return;
     }
 
+    /* 7. Start UART transmission and reception tasks */
+    result = uart_task_start();
+
+    if (result != ESP_OK)
+    {
+        ESP_LOGE(TAG, "UART task startup failed");
+        return;
+    }
+    /* Initialize Wi-Fi without blocking sensor and UART operation. */
+result = wifi_manager_init();
+
+if (result != ESP_OK)
+{
+    ESP_LOGE(TAG, "Wi-Fi initialization failed: %s",
+             esp_err_to_name(result));
+
+    /* Continue running sensor and UART functionality. */
+}
+    /* 8. Start command execution task */
+    result = command_execution_start();
+
+    if (result != ESP_OK)
+    {
+        ESP_LOGE(TAG, "Command execution startup failed");
+        return;
+    }
+
     ESP_LOGI(TAG, "Sensor hub initialization completed");
-    /* Initialize I2C and BME680 */
-/* Detect sensor */
-/* Load calibration data */
-
-/* Initialize telemetry queues */
-result = telemetry_init();
-
-if (result != ESP_OK)
-{
-    return;
-}
-
-/* Initialize UART */
-result = uart_comm_init();
-
-if (result != ESP_OK)
-{
-    return;
-}
-
-/* Start UART consumer */
-result = uart_task_start();
-
-if (result != ESP_OK)
-{
-    return;
-}
-
-/* Start sensor producer */
-result = sensor_task_start();
-
-if (result != ESP_OK)
-{
-    return;
-}
 }
